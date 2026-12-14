@@ -1,0 +1,15 @@
+besaran,nilai,satuan
+A_tangki,0.031415926535897934,m2
+a_lubang,7.853981633974483e-05,m2
+rasio_a_per_A,0.0024999999999999996,-
+t_kosong_analitik,209.360936660361,s
+t_kosong_solve_ivp,209.36093666036103,s
+kemiringan_tkosong_vs_d,-2.0000000000000018,-
+kemiringan_tkosong_vs_h0,0.4999999999999974,-
+rasio_galat_RK4_0.8tk,16.02106371774618,-
+selisih_volume_maks,4.662069341687669e-18,m3
+LSB_10bit,1.1094133004972557,mm
+LSB_12bit,0.27735332512431393,mm
+rms_galat_10bit_derau,1.236268648517325,mm
+rms_galat_12bit_derau,1.1431822291215517,mm
+bit_minimum_galat_1persen,7,bit

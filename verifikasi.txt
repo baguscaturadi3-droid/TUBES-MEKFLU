@@ -1,0 +1,43 @@
+=== VERIFIKASI MODEL TANGKI (Torricelli) ===
+Kasus acuan: h0=0.5 m, d=10 mm, Cd=0.61, D tangki=0.2 m, a/A=0.0025
+t_kosong analitik = 209.3609 s | solve_ivp (u, event) = 209.3609 s | selisih = 2.84e-14 s
+max|h_solve_ivp - h_analitik| = 1.67e-16 m
+Kemiringan log-log t_kosong vs d = -2.0000 (teori -2); vs h0 = 0.5000 (teori +0.5)
+
+-- Konvergensi RK4 pada dh/dt
+t = 0.5 t_kosong
+   n=   10 dt= 10.46805 s galat=2.034e-07 m rasio=nan
+   n=   20 dt=  5.23402 s galat=1.229e-08 m rasio=16.54
+   n=   40 dt=  2.61701 s galat=7.551e-10 m rasio=16.28
+   n=   80 dt=  1.30851 s galat=4.678e-11 m rasio=16.14
+   n=  160 dt=  0.65425 s galat=2.911e-12 m rasio=16.07
+   n=  320 dt=  0.32713 s galat=1.815e-13 m rasio=16.04
+   n=  640 dt=  0.16356 s galat=1.130e-14 m rasio=16.06
+   n= 1280 dt=  0.08178 s galat=5.551e-16 m rasio=20.35
+t = 0.8 t_kosong
+   n=   10 dt= 16.74887 s galat=1.096e-05 m rasio=nan
+   n=   20 dt=  8.37444 s galat=6.227e-07 m rasio=17.59
+   n=   40 dt=  4.18722 s galat=3.674e-08 m rasio=16.95
+   n=   80 dt=  2.09361 s galat=2.225e-09 m rasio=16.51
+   n=  160 dt=  1.04680 s galat=1.368e-10 m rasio=16.26
+   n=  320 dt=  0.52340 s galat=8.481e-12 m rasio=16.13
+   n=  640 dt=  0.26170 s galat=5.278e-13 m rasio=16.07
+   n= 1280 dt=  0.13085 s galat=3.294e-14 m rasio=16.02
+t = 0.95 t_kosong
+   n=   10 dt= 19.88929 s galat=6.900e-04 m rasio=nan
+   n=   20 dt=  9.94464 s galat=2.617e-05 m rasio=26.36
+   n=   40 dt=  4.97232 s galat=1.412e-06 m rasio=18.54
+   n=   80 dt=  2.48616 s galat=7.950e-08 m rasio=17.76
+   n=  160 dt=  1.24308 s galat=4.653e-09 m rasio=17.09
+   n=  320 dt=  0.62154 s galat=2.804e-10 m rasio=16.59
+   n=  640 dt=  0.31077 s galat=1.719e-11 m rasio=16.31
+   n= 1280 dt=  0.15539 s galat=1.064e-12 m rasio=16.16
+RK4 pada u (1 langkah, 0.8 t_kosong): galat = 1.11e-16 (presisi mesin)
+
+-- Kekekalan volume: max|V_keluar(trapesium) - A(h0-h)| = 4.66e-18 m^3 (V_total 1.5708e-02 m^3)
+   Catatan: Q linier terhadap t sehingga trapesium eksak; ini uji konsistensi kode, belum uji fisika.
+
+-- Sensor: 1 LSB 10 bit = 1.109 mm, 12 bit = 0.277 mm; bias maks = 25.6 mm
+   galat rms < 1% h0 (5.0 mm) dengan derau 5 mV: mulai ADC 7 bit (bias terkalibrasi)
+   Bias 250 Pa tak terkalibrasi menyisakan galat sekitar 26 mm berapa pun resolusi ADC.
+Batas klaim: hasil numerik, belum divalidasi eksperimen; derau 5 mV adalah asumsi; Cd dianggap konstan.
